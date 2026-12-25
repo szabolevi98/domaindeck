@@ -1,0 +1,652 @@
+{
+  "@@locale": "en",
+  "appTitle": "DomainDeck",
+  "cancel": "Cancel",
+  "homeHint": "A domain or a link",
+  "homeCheck": "Check",
+  "homeInvalid": "That is not a domain. Try something like example.com.",
+  "homeWatched": "Watched sites",
+  "homeEmptyTitle": "How is your website doing?",
+  "homeEmpty": "Type a domain, and in a few seconds see how fast it is, whether its certificate and security are right, and whether others can send mail in its name.",
+  "homeTry": "Or try one of these",
+  "refresh": "Check again",
+  "share": "Share as PDF",
+  "settingsTitle": "Settings",
+  "statusDown": "Not working",
+  "milliseconds": "{ms} ms",
+  "@milliseconds": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "agoNow": "just now",
+  "agoMinutes": "{n} min ago",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": "{n} h ago",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoDays": "{n, plural, =1{yesterday} other{{n} days ago}}",
+  "@agoDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{m} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{h} h {m} min",
+  "@durationHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationDays": "{d} d {h} h",
+  "@durationDays": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "scanning": "Checking {host}",
+  "@scanning": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "scanningHint": "This takes a few seconds.",
+  "offlineTitle": "No connection",
+  "offline": "The phone is offline, so the site cannot be checked. Connect and try again.",
+  "scanFailed": "The check could not be finished. Try again.",
+  "retry": "Try again",
+  "unreachableTitle": "The site cannot be reached",
+  "watch": "Watch this site",
+  "unwatch": "Stop watching",
+  "unwatchTitle": "Stop watching {host}?",
+  "@unwatchTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "unwatchMessage": "Its history goes too.",
+  "watchAdded": "Watching it. You get a notification if it goes down.",
+  "watchAddedOff": "Added to your sites. Background checks are off in the settings.",
+  "verdict": "{grade, select, a{In great shape} b{In good shape} c{Fair, with things to fix} d{Needs work} e{In poor shape} other{Serious problems}}",
+  "@verdict": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "toFix": "{n, plural, =0{Nothing to fix} =1{1 thing to fix} other{{n} things to fix}}",
+  "@toFix": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreOf": "{score} of 100 points",
+  "@scoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "checkedAt": "Checked {when}",
+  "@checkedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "areaName": "{area, select, speed{Speed} certificate{Certificate} security{Security} mail{Mail protection} dns{DNS} other{}}",
+  "@areaName": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "areaAbout": "{area, select, speed{How long a visitor waits for the first byte of the page. It is measured from this phone, so its connection counts too.} certificate{It proves that visitors reach the real site, and encrypts what they send.} security{How the site asks browsers to protect its visitors.} mail{Whether others can send mail that looks like it came from this domain.} dns{The records that lead visitors and mail to the right place.} other{}}",
+  "@areaAbout": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "areaUnknown": "Could not be checked",
+  "timingTitle": "Where the time goes",
+  "timingPart": "{part, select, dns{DNS lookup} connect{Connection} tls{Encryption} server{Server} other{}}",
+  "@timingPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "hopsTitle": "The way to the page",
+  "certTitle": "Details",
+  "certSubject": "Issued to",
+  "certIssuer": "Issued by",
+  "certFrom": "Valid from",
+  "certUntil": "Valid until",
+  "certKey": "Key",
+  "certNames": "Good for",
+  "addressLabel": "Server address",
+  "historyTitle": "History",
+  "historySpeed": "Response time, ms",
+  "historyWaiting": "The chart appears after a few background checks.",
+  "uptimeDay": "24 hours",
+  "uptimeWeek": "7 days",
+  "uptimeMonth": "30 days",
+  "uptimeLabel": "Uptime",
+  "outagesTitle": "Outages",
+  "outagesNone": "None in the last 30 days",
+  "outageOngoing": "still going on",
+  "problem": "{problem, select, noSuchName{The domain does not exist or has no address.} refused{The server refuses the connection.} timeout{The server does not answer in time.} tls{No secure connection could be made.} notHttp{Something answers, but it is not a website.} dropped{The server hung up without an answer.} serverError{The server answers with an error.} certificate{Browsers reject the certificate.} other{It does not work.}}",
+  "@problem": {
+    "placeholders": {
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyChannel": "Site monitoring",
+  "notifyChannelHint": "A watched site went down or came back, or its certificate runs out",
+  "notifyDown": "{host} is down",
+  "@notifyDown": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyUp": "{host} is back",
+  "@notifyUp": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyUpBody": "It was down for {time}.",
+  "@notifyUpBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyCert": "{host}: certificate runs out",
+  "@notifyCert": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyCertBody": "{days, plural, =0{Less than a day left. After that browsers will warn visitors away.} =1{1 day left. After that browsers will warn visitors away.} other{{days} days left. After that browsers will warn visitors away.}}",
+  "@notifyCertBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetEmpty": "Watch a site in DomainDeck to see it here.",
+  "themeTitle": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageTitle": "Language",
+  "languageSystem": "Same as the phone",
+  "monitorTitle": "Background checks",
+  "monitorEvery": "{every, select, off{Off} m15{Every 15 minutes} m30{Every 30 minutes} m60{Every hour} m180{Every 3 hours} m360{Every 6 hours} other{}}",
+  "@monitorEvery": {
+    "placeholders": {
+      "every": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorHint": "Android decides the exact moment, and may put checks off to save the battery.",
+  "aboutTitle": "About",
+  "aboutText": "Is a website healthy? One grade says it.",
+  "aboutSource": "Source code",
+  "aboutPrivacy": "Privacy policy",
+  "aboutScore": "How the grade is made",
+  "aboutScoreText": "Each area starts from 100 points and loses some for what is wrong. The grade is their weighted average: security 30%, certificate 25%, speed 20%, mail protection 15%, DNS 10%. A site without HTTPS, with a certificate browsers reject, or with a server error gets an F whatever else is right.",
+  "pdfTitle": "Website report",
+  "pdfFix": "What to fix",
+  "pdfGood": "What is right",
+  "pdfFooter": "Made with DomainDeck",
+  "responseTimeTitle": "{state, select,  other{Response time}}",
+  "@responseTimeTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "responseTimeText": "{state, select, fast{Quick: visitors hardly notice the wait.} fair{Noticeable, but bearable. See which part takes the longest.} slow{Slow: some visitors leave before the page appears. A cache or a server closer to them helps most.} other{Very slow. Check the load of the server and add a cache.}}",
+  "@responseTimeText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "serverErrorTitle": "{state, select, server{Server error} other{The page turned the check away}}",
+  "@serverErrorTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "serverErrorText": "{state, select, server{Visitors see an error instead of the page. The server log says why.} other{The server works, but answered with this code. Many sites do so to programs that are not browsers.}}",
+  "@serverErrorText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "redirectsTitle": "{state, select,  other{Redirects}}",
+  "@redirectsTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "redirectsText": "{state, select, many{The visitor is sent on several times, and waits each time. Lead straight to the final address.} other{Few enough not to slow the visitor down.}}",
+  "@redirectsText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "http2Title": "{state, select,  other{HTTP/2}}",
+  "@http2Title": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "http2Text": "{state, select, missing{The site uses the older HTTP/1.1, which loads pictures and scripts more slowly. It is one setting on most servers.} other{Everything on the page can load at once over one connection.}}",
+  "@http2Text": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "compressionTitle": "{state, select,  other{Compression}}",
+  "@compressionTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "compressionText": "{state, select, missing{The page is sent uncompressed. With gzip or Brotli it would be a fraction of the size.} other{The page is sent compressed, so it arrives sooner.}}",
+  "@compressionText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "certificateTitle": "{state, select,  other{Certificate}}",
+  "@certificateTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "certificateText": "{state, select, ok{Valid, and browsers trust it.} missing{There is none, so everything travels unencrypted and browsers mark the site as not secure. Let's Encrypt gives one for free.} expired{It has run out. Browsers warn visitors away until it is renewed.} notYetValid{It is not valid yet. Check the date it starts from, and the clock of this phone.} wrongName{It was issued to another name, so browsers warn visitors away.} selfSigned{The server issued it to itself, so nobody vouches for it. Browsers warn visitors away.} other{No known authority vouches for it. Often the intermediate certificate is missing from the server.}}",
+  "@certificateText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "expiryTitle": "{state, select,  other{Expiry}}",
+  "@expiryTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "expiryText": "{state, select, soon{It should have been renewed by now. Check that the automatic renewal runs.} verySoon{It runs out any day now. Renew it at once.} other{There is plenty of time left.}}",
+  "@expiryText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "tls13Title": "{state, select,  other{TLS 1.3}}",
+  "@tls13Title": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "tls13Text": "{state, select, missing{The server only knows older encryption. TLS 1.3 is safer, and connects faster.} other{The newest and fastest encryption is in use.}}",
+  "@tls13Text": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "httpsTitle": "{state, select,  other{HTTPS}}",
+  "@httpsTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "httpsText": "{state, select, missing{The page is only there unencrypted: anyone on the way can read or change it.} other{The page arrives encrypted.}}",
+  "@httpsText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "httpsRedirectTitle": "{state, select,  other{Redirect to HTTPS}}",
+  "@httpsRedirectTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "httpsRedirectText": "{state, select, missing{Whoever types the address without https:// stays on the unencrypted page. Redirect everything to HTTPS.} other{Visitors land on the encrypted page however they type the address.}}",
+  "@httpsRedirectText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "hstsTitle": "{state, select,  other{HSTS}}",
+  "@hstsTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "hstsText": "{state, select, missing{Browsers are not told to always use HTTPS, so the first visit can be tapped. Send a Strict-Transport-Security header.} short{Set, but browsers forget it in less than half a year. A year is usual.} other{Browsers remember to use HTTPS only.}}",
+  "@hstsText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "cspTitle": "{state, select,  other{Content Security Policy}}",
+  "@cspTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "cspText": "{state, select, missing{Nothing limits where scripts may come from. A Content-Security-Policy header blunts injected code.} reportOnly{It is only being tried out: violations are reported, not stopped.} other{The browser only runs what the site allows.}}",
+  "@cspText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "framingTitle": "{state, select,  other{Clickjacking protection}}",
+  "@framingTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "framingText": "{state, select, missing{Another site can put this one in an invisible frame and steal clicks. Send X-Frame-Options, or frame-ancestors in the CSP.} other{Strangers cannot put the site in a frame.}}",
+  "@framingText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "sniffingTitle": "{state, select,  other{Content type protection}}",
+  "@sniffingTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "sniffingText": "{state, select, missing{The browser may take an uploaded file for a script. Send X-Content-Type-Options: nosniff.} other{The browser does not guess at file types.}}",
+  "@sniffingText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "referrerTitle": "{state, select,  other{Referrer policy}}",
+  "@referrerTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "referrerText": "{state, select, missing{The site does not say how much of its addresses other sites may see. Send a Referrer-Policy header.} other{The site decides what others see of its addresses.}}",
+  "@referrerText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "cookiesTitle": "{state, select,  other{Cookies}}",
+  "@cookiesTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "cookiesText": "{state, select, missing{These cookies lack the Secure flag, so they can also travel unencrypted.} other{Every cookie travels encrypted only.}}",
+  "@cookiesText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "versionLeakTitle": "{state, select,  other{Software version}}",
+  "@versionLeakTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "versionLeakText": "{state, select, missing{The server tells everyone its exact version, which helps attackers pick a known hole. Turn it off.} other{The server does not give its version away.}}",
+  "@versionLeakText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "spfTitle": "{state, select,  other{SPF}}",
+  "@spfTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "spfText": "{state, select, missing{Nothing says which servers may send mail for the domain, so anyone can. Add an SPF record.} several{There is more than one, which makes all of them void. Merge them into one.} open{It lets anyone send mail for the domain. End it with -all or ~all.} neutral{It takes no stand on servers that are not listed. End it with -all or ~all.} other{It lists the servers that may send mail for the domain.}}",
+  "@spfText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "dmarcTitle": "{state, select,  other{DMARC}}",
+  "@dmarcTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "dmarcText": "{state, select, missing{Mail servers are not told what to do with forged mail, so it may well arrive. Add a DMARC record.} none{It only watches: forged mail still arrives. When the reports look right, change p=none to quarantine or reject.} other{Forged mail is put in spam or turned away.}}",
+  "@dmarcText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "mxTitle": "{state, select,  other{Mail servers}}",
+  "@mxTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "mxText": "{state, select, missing{The domain takes no mail. Its name can still be forged, so the two records below matter all the same.} other{The domain can receive mail.}}",
+  "@mxText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "dnssecTitle": "{state, select,  other{DNSSEC}}",
+  "@dnssecTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "dnssecText": "{state, select, missing{The records are not signed, so a forged answer could lead visitors elsewhere. It can be turned on at the DNS provider.} other{The records are signed, so they cannot be forged on the way.}}",
+  "@dnssecText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "caaTitle": "{state, select,  other{CAA}}",
+  "@caaTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "caaText": "{state, select, missing{Any authority may issue a certificate for the domain. A CAA record narrows it to the one you use.} other{Only the listed authorities may issue certificates.}}",
+  "@caaText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "ipv6Title": "{state, select,  other{IPv6}}",
+  "@ipv6Title": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "ipv6Text": "{state, select, missing{The site has no IPv6 address. It works without one, but some mobile networks reach it by a detour.} other{The site can be reached over the newer internet protocol too.}}",
+  "@ipv6Text": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "nameServersTitle": "{state, select,  other{Name servers}}",
+  "@nameServersTitle": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "nameServersText": "{state, select, missing{There is only one: if it stops, the domain stops with it.} other{If one stops, another answers.}}",
+  "@nameServersText": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "daysLeft": "{n, plural, =0{less than a day left} =1{1 day left} other{{n} days left}}",
+  "@daysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
+}

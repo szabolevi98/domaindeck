@@ -47,7 +47,7 @@ DomainDeck collects nothing. No account, no analytics, no ads. It only reads wha
 
 Open source (GNU AGPL-3.0): github.com/szabolevi98/domaindeck
 
-Languages: English and Hungarian.
+Languages: English, Hungarian, German, Spanish and French.
 
 ---
 
@@ -98,7 +98,7 @@ A DomainDeck nem gyűjt semmit. Nincs fiók, nincs analitika, nincs reklám. Csa
 
 Nyílt forráskódú (GNU AGPL-3.0): github.com/szabolevi98/domaindeck
 
-Nyelvek: magyar és angol.
+Nyelvek: magyar, angol, német, spanyol és francia.
 
 ---
 
@@ -115,4 +115,4 @@ Nyelvek: magyar és angol.
 
 - `icon-512.png` – alkalmazásikon, 512×512
 - `feature-graphic.png` – kiemelt kép, 1024×500
-- `screenshots/en/*.png`, `screenshots/hu/*.png` – feliratos telefonos képernyőképek, 1080×1920 (9:16), a fájlnév elején a sorrend
+- `screenshots/en/*.png` – feliratos angol telefonos képernyőképek, 1080×1920 (9:16), a fájlnév elején a sorrend

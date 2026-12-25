@@ -54,4 +54,5 @@ android/key.properties
 
 # Play Console uploads
 *.aab
+*.apk
 *.zip

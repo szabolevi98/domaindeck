@@ -225,11 +225,14 @@ class _SiteCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              StatusPill(
-                label: status.up
-                    ? l.milliseconds(status.ms ?? 0)
-                    : l.statusDown,
-                color: status.up ? context.status.ok : context.status.bad,
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 150),
+                child: StatusPill(
+                  label: status.up
+                      ? l.milliseconds(status.ms ?? 0)
+                      : l.statusDown,
+                  color: status.up ? context.status.ok : context.status.bad,
+                ),
               ),
             ],
           ),

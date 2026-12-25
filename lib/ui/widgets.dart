@@ -79,9 +79,11 @@ class StatusPill extends StatelessWidget {
       children: [
         _Dot(color: color, pulse: pulse),
         const SizedBox(width: 6),
-        Text(
-          label,
-          style: mono(size: 11.5, weight: FontWeight.w600, color: color),
+        Flexible(
+          child: Text(
+            label,
+            style: mono(size: 11.5, weight: FontWeight.w600, color: color),
+          ),
         ),
       ],
     ),

@@ -32,7 +32,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get homeEmpty =>
-      'Írj be egy domaint, és pár másodperc múlva látod, milyen gyors, rendben van-e a tanúsítványa és a biztonsága, és küldhet-e más levelet a nevében.';
+      'Írj be egy domaint, és pár másodperc múlva látod, milyen gyors, rendben van-e a tanúsítványa és a biztonsága, és küldhet-e más levelet a nevében. A fontos oldalakat figyelheted is, és értesítést kapsz, ha valamelyik leáll.';
 
   @override
   String get homeTry => 'Vagy próbáld ki valamelyiket';
@@ -120,6 +120,17 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get watch => 'Oldal figyelése';
+
+  @override
+  String get watchHint =>
+      'Értesítést kapsz, ha leáll, és akkor is, ha újra működik.';
+
+  @override
+  String get watched => 'Figyelve';
+
+  @override
+  String get watchedOff =>
+      'Figyelve, de a háttérellenőrzés ki van kapcsolva a beállításokban';
 
   @override
   String get unwatch => 'Figyelés leállítása';

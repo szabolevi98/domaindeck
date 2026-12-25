@@ -5,7 +5,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
 import 'app_localizations_hu.dart';
 
 // ignore_for_file: type=lint
@@ -94,7 +97,10 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
     Locale('hu'),
   ];
 
@@ -143,7 +149,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Type a domain, and in a few seconds see how fast it is, whether its certificate and security are right, and whether others can send mail in its name.'**
+  /// **'Type a domain, and in a few seconds see how fast it is, whether its certificate and security are right, and whether others can send mail in its name. Watch the sites that matter, and get a notification when one goes down.'**
   String get homeEmpty;
 
   /// No description provided for @homeTry.
@@ -271,6 +277,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watch this site'**
   String get watch;
+
+  /// No description provided for @watchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a notification when it goes down and when it is back.'**
+  String get watchHint;
+
+  /// No description provided for @watched.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched'**
+  String get watched;
+
+  /// No description provided for @watchedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched, but background checks are off in the settings'**
+  String get watchedOff;
 
   /// No description provided for @unwatch.
   ///
@@ -944,7 +968,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'hu'].contains(locale.languageCode);
+      <String>['de', 'en', 'es', 'fr', 'hu'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -953,8 +977,14 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
     case 'hu':
       return AppLocalizationsHu();
   }

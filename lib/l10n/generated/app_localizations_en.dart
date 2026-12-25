@@ -33,7 +33,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeEmpty =>
-      'Type a domain, and in a few seconds see how fast it is, whether its certificate and security are right, and whether others can send mail in its name.';
+      'Type a domain, and in a few seconds see how fast it is, whether its certificate and security are right, and whether others can send mail in its name. Watch the sites that matter, and get a notification when one goes down.';
 
   @override
   String get homeTry => 'Or try one of these';
@@ -120,6 +120,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get watch => 'Watch this site';
+
+  @override
+  String get watchHint =>
+      'Get a notification when it goes down and when it is back.';
+
+  @override
+  String get watched => 'Watched';
+
+  @override
+  String get watchedOff =>
+      'Watched, but background checks are off in the settings';
 
   @override
   String get unwatch => 'Stop watching';

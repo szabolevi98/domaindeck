@@ -7,7 +7,7 @@
   "homeInvalid": "That is not a domain. Try something like example.com.",
   "homeWatched": "Watched sites",
   "homeEmptyTitle": "How is your website doing?",
-  "homeEmpty": "Type a domain, and in a few seconds see how fast it is, whether its certificate and security are right, and whether others can send mail in its name.",
+  "homeEmpty": "Type a domain, and in a few seconds see how fast it is, whether its certificate and security are right, and whether others can send mail in its name. Watch the sites that matter, and get a notification when one goes down.",
   "homeTry": "Or try one of these",
   "refresh": "Check again",
   "share": "Share as PDF",
@@ -91,6 +91,9 @@
   "retry": "Try again",
   "unreachableTitle": "The site cannot be reached",
   "watch": "Watch this site",
+  "watchHint": "Get a notification when it goes down and when it is back.",
+  "watched": "Watched",
+  "watchedOff": "Watched, but background checks are off in the settings",
   "unwatch": "Stop watching",
   "unwatchTitle": "Stop watching {host}?",
   "@unwatchTitle": {

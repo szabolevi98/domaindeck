@@ -229,11 +229,16 @@ class _OutageTile extends StatelessWidget {
         style: context.text.bodyLarge,
       ),
       subtitle: Text(problemText(l, outage.problem)),
-      trailing: Text(
-        until == null
-            ? l.outageOngoing
-            : durationText(l, until.difference(outage.from)),
-        style: context.text.bodySmall,
+      // Wraps when the words are long or large, rather than push out the rest.
+      trailing: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 110),
+        child: Text(
+          until == null
+              ? l.outageOngoing
+              : durationText(l, until.difference(outage.from)),
+          style: context.text.bodySmall,
+          textAlign: TextAlign.end,
+        ),
       ),
     );
   }

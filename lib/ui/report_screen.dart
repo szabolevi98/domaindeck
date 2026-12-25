@@ -107,7 +107,8 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     final report = _report;
-    final watched = ref.watch(appDataProvider).value?.site(widget.host) != null;
+    final data = ref.watch(appDataProvider).value;
+    final watched = data?.site(widget.host) != null;
 
     return Scaffold(
       appBar: AppBar(
@@ -139,6 +140,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
           ? _Result(
               report: report,
               watched: watched,
+              minutes: data?.settings.minutes ?? 0,
               onWatch: _watch,
               onUnwatch: _unwatch,
               onRefresh: _scan,
@@ -222,6 +224,7 @@ class _Result extends StatelessWidget {
   const _Result({
     required this.report,
     required this.watched,
+    required this.minutes,
     required this.onWatch,
     required this.onUnwatch,
     required this.onRefresh,
@@ -229,6 +232,9 @@ class _Result extends StatelessWidget {
 
   final Report report;
   final bool watched;
+
+  /// How often watched sites are looked at; 0 when that is off.
+  final int minutes;
   final VoidCallback onWatch;
   final VoidCallback onUnwatch;
   final Future<void> Function() onRefresh;
@@ -243,9 +249,21 @@ class _Result extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: report.reached ? _Verdict(report) : _Unreachable(report),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: report.reached
+                      ? _Verdict(report)
+                      : _Unreachable(report),
+                ),
+                const Divider(indent: 20, endIndent: 20),
+                if (watched)
+                  _Watched(minutes: minutes)
+                else
+                  _WatchOffer(onWatch: onWatch),
+              ],
             ),
           ),
           const SizedBox(height: 12),
@@ -260,14 +278,8 @@ class _Result extends StatelessWidget {
                 ],
               ),
             ),
-          const SizedBox(height: 16),
-          if (!watched)
-            FilledButton.icon(
-              onPressed: onWatch,
-              icon: const Icon(Icons.notifications_active_rounded),
-              label: Text(l.watch),
-            )
-          else ...[
+          if (watched) ...[
+            const SizedBox(height: 16),
             HistorySection(host: report.host),
             const SizedBox(height: 16),
             OutlinedButton.icon(
@@ -276,6 +288,70 @@ class _Result extends StatelessWidget {
               label: Text(l.unwatch),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Right under the grade, where everybody looks: that a site can be watched,
+/// and what that is good for.
+class _WatchOffer extends StatelessWidget {
+  const _WatchOffer({required this.onWatch});
+  final VoidCallback onWatch;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          context.l.watchHint,
+          style: context.text.bodyMedium?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: onWatch,
+          icon: const Icon(Icons.notifications_active_rounded),
+          label: Text(context.l.watch),
+        ),
+      ],
+    ),
+  );
+}
+
+class _Watched extends StatelessWidget {
+  const _Watched({required this.minutes});
+  final int minutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final on = minutes > 0;
+    final color = on ? context.colors.primary : context.colors.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+      child: Row(
+        children: [
+          Icon(
+            on
+                ? Icons.notifications_active_rounded
+                : Icons.notifications_paused_rounded,
+            size: 20,
+            color: color,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              on
+                  ? '${l.watched} · ${l.monitorEvery('m$minutes')}'
+                  : l.watchedOff,
+              style: context.text.bodyMedium?.copyWith(color: color),
+            ),
+          ),
         ],
       ),
     );

@@ -11,8 +11,8 @@ site: every check runs on the phone.
 
 ![DomainDeck: the watched sites, a report, where the time goes, the security findings](docs/cover.png)
 
-Written in Flutter, light, dark or following the phone, in English and
-Hungarian. It is the sibling of
+Written in Flutter, light, dark or following the phone, in English,
+Hungarian, German, Spanish and French. It is the sibling of
 [ServerDeck](https://github.com/szabolevi98/serverdeck), which looks after the
 servers themselves. Built and tested on Android; the same code compiles for
 iOS, and CI builds it on every push.
@@ -135,7 +135,7 @@ flutter run --dart-define=DOMAINDECK_DEMO=true   # invented sites, no network
 The network code is tested against real sockets and a real TLS server on the
 machine, with the certificates in `test/fixtures` (made for the tests, and
 good for nothing else); the monitor with a clock of its own; and every screen
-in both languages, also with large text.
+in every language, also with large text.
 
 A signed release build needs `android/key.properties` (never committed):
 
@@ -156,7 +156,7 @@ lib/
   ui/        the screens, the theme and shared widgets
   export/    the PDF report
   demo/      the invented sites of the demo build
-  l10n/      English and Hungarian
+  l10n/      English, Hungarian, German, Spanish and French
 test/        unit and widget tests
 tool/        the checks from a terminal
 ```

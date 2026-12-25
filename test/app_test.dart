@@ -9,6 +9,7 @@ import 'package:domaindeck/data/storage.dart';
 import 'package:domaindeck/demo/demo.dart';
 import 'package:domaindeck/export/pdf_report.dart';
 import 'package:domaindeck/l10n/generated/app_localizations.dart';
+import 'package:domaindeck/l10n/languages.dart';
 import 'package:domaindeck/ui/texts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -74,14 +75,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('In great shape'), findsOneWidget);
 
-    await tester.scrollUntilVisible(
-      find.text('Watch this site'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
+    // On the first screen, with what it is good for: no scrolling to find it.
+    expect(find.text('Watch this site').hitTestable(), findsOneWidget);
+    expect(find.textContaining('Get a notification').hitTestable(), findsOne);
     await tester.tap(find.text('Watch this site'));
     await tester.pumpAndSettle();
     expect((store.json!['sites'] as List).length, 1);
+    expect(find.text('Watch this site'), findsNothing);
+    expect(find.text('Watched · Every hour').hitTestable(), findsOneWidget);
 
     // The message covers the bottom of the page for a while.
     ScaffoldMessenger.of(tester.element(find.byType(Scaffold).last))
@@ -102,6 +103,8 @@ void main() {
 
   testWidgets('offline says so and offers another try', (tester) async {
     await open(tester, scanner: OfflineScanner());
+    await tester.ensureVisible(find.text('github.com'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('github.com'));
     await tester.pumpAndSettle();
     expect(find.text('No connection'), findsOneWidget);
@@ -109,7 +112,9 @@ void main() {
   });
 
   // Overflowing text fails a widget test by itself.
-  for (final (language, scale) in [('en', 1.0), ('hu', 1.0), ('hu', 1.5)]) {
+  for (final (language, scale) in [
+    for (final code in languageNames.keys) ...[(code, 1.0), (code, 1.5)],
+  ]) {
     testWidgets('every screen fits, $language at $scale', (tester) async {
       await open(
         tester,
@@ -157,7 +162,13 @@ void main() {
     });
   }
 
-  test('every finding has its words in both languages', () {
+  test('every translation can be picked in the settings', () {
+    expect(languageNames.keys.toSet(), {
+      for (final l in AppLocalizations.supportedLocales) l.languageCode,
+    });
+  });
+
+  test('every finding has its words in every language', () {
     for (final locale in AppLocalizations.supportedLocales) {
       final l = lookupAppLocalizations(locale);
       for (final host in ['studio.example', 'webshop.example']) {
@@ -169,22 +180,24 @@ void main() {
     }
   });
 
-  test('makes a PDF', () async {
-    await initializeDateFormatting('hu');
-    ByteData font(String name) =>
-        File('assets/fonts/$name').readAsBytesSync().buffer.asByteData();
-    final bytes = await buildPdf(
-      demoReport('webshop.example'),
-      lookupAppLocalizations(const Locale('hu')),
-      locale: 'hu',
-      regular: font('Roboto-Regular.ttf'),
-      bold: font('Roboto-Bold.ttf'),
-    );
-    expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
-    File('build/test-report.pdf')
-      ..createSync(recursive: true)
-      ..writeAsBytesSync(bytes);
-  });
+  for (final code in languageNames.keys) {
+    test('makes a PDF, $code', () async {
+      await initializeDateFormatting(code);
+      ByteData font(String name) =>
+          File('assets/fonts/$name').readAsBytesSync().buffer.asByteData();
+      final bytes = await buildPdf(
+        demoReport('webshop.example'),
+        lookupAppLocalizations(Locale(code)),
+        locale: code,
+        regular: font('Roboto-Regular.ttf'),
+        bold: font('Roboto-Bold.ttf'),
+      );
+      expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+      File('build/test-report-$code.pdf')
+        ..createSync(recursive: true)
+        ..writeAsBytesSync(bytes);
+    });
+  }
 
   test('a broken file is set aside, not written over', () async {
     final dir = await Directory.systemTemp.createTemp('domaindeck');

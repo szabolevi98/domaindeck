@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Sites surveillés</string>
+    <string name="widget_description">Les notes et les temps de réponse de vos sites surveillés</string>
+</resources>
